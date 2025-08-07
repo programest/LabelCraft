@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>LabelCraft</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="font-size-dropdown">
+      <span class="burger">&#9776;</span>
+      <div class="dropdown">
+        <label>Размер шрифта (pt): <input type="number" id="fontSize" value="7" min="7" max="9"></label>
+        <label>Порядок полей:
+          <select id="fieldOrder">
+            <option selected value="article,color,country,brand,nameManifacturer,adress,material,size">
+              Артикул, Цвет, Страна, Бренд, Название производителя, Адрес, Материал, Размер, 
+            </option>
+            <option value="color,article,brand,country,nameManifacturer,adress,material,size">
+              Цвет, Артикул, Бренд, Страна, Название производителя, Адрес, Материал, Размер, 
+            </option>
+            <option value="brand,article,color,country,nameManifacturer,adress,material,size">
+              Бренд, Артикул, Цвет, Страна, Название производителя, Адрес, Материал,, Размер
+            </option>
+            <option value="size,material,adress,nameManifacturer,brand,country,color,article">
+              Размер, Материал, Адрес, Название производителя, Бренд, Страна, Цвет, Артикул
+            </option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <h1>Генератор этикеток</h1>
+    <div class="drop-zone" id="dropZone">
+      <img src="./src/assets/drag.svg" style="width: 50px;" alt="Drag DOCX here">
+      <p>Перетащите DOCX файл или нажмите для выбора</p>
+    </div>
+    <input type="file" id="docxInput" accept=".docx">
+    <div id="selectedFile"></div>
+    <div id="error" class="error">Файл не поддерживается. Пожалуйста, загрузите .docx файл.</div>
+    <button id="generateButton">Сгенерировать PDF</button>
+    <button id="downloadButton">Скачать PDF</button>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+  <script>
+    // Бургер-меню
+    const burger = document.querySelector('.burger');
+    const dropdown = document.querySelector('.dropdown');
+    burger.addEventListener('click', () => {
+      dropdown.classList.toggle('active');
+    });
+
+    // Перетаскивание и выбор файлов
+    const dropZone = document.getElementById('dropZone');
+    const docxInput = document.getElementById('docxInput');
+    const error = document.getElementById('error');
+    const selectedFile = document.getElementById('selectedFile');
+
+    dropZone.addEventListener('click', () => docxInput.click());
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('dragover');
+    });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      const files = e.dataTransfer.files;
+      if (files.length > 0) {
+        if (files[0].type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') {
+          docxInput.files = files;
+          selectedFile.textContent = `Выбран файл: ${files[0].name}`;
+          error.classList.remove('visible');
+        } else {
+          error.classList.add('visible');
+          selectedFile.textContent = '';
+        }
+      }
+    });
+    docxInput.addEventListener('change', () => {
+      if (docxInput.files.length > 0) {
+        if (docxInput.files[0].type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') {
+          selectedFile.textContent = `Выбран файл: ${docxInput.files[0].name}`;
+          error.classList.remove('visible');
+        } else {
+          error.classList.add('visible');
+          selectedFile.textContent = '';
+        }
+      }
+    });
+  </script>
+</body>
+</html>

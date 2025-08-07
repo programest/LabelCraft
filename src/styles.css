@@ -1,0 +1,131 @@
+body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      width: 600px;
+      text-align: center;
+    }
+    h1 {
+      color: #333;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+    .drop-zone {
+      border: 2px dashed #ccc;
+      padding: 20px;
+      margin-bottom: 10px;
+      background-color: #fafafa;
+      border-radius: 5px;
+      cursor: pointer;
+      position: relative;
+    }
+    .drop-zone.dragover {
+      background-color: #e0f7fa;
+      border-color: #00bcd4;
+    }
+    .drop-zone img {
+      max-width: 100px;
+      margin-bottom: 10px;
+    }
+    #docxInput {
+      display: none;
+    }
+    #selectedFile {
+      color: #555;
+      margin-top: 5px;
+      font-size: 14px;
+      word-break: break-all;
+    }
+    label {
+      display: block;
+      margin: 10px 0;
+      color: #555;
+    }
+    select {
+      width: 100%;
+      padding: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    .font-size-dropdown {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+    }
+    .burger {
+      font-size: 24px;
+      cursor: pointer;
+      color: #333;
+    }
+    .dropdown {
+      display: none;
+      position: absolute;
+      width: 400px;
+      z-index: 1000;
+      right: 20px;
+      top: 50px;
+      background-color: #fff;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      padding: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    .dropdown.active {
+      display: block;
+    }
+    .dropdown input {
+      width: 60px;
+      padding: 5px;
+      margin: 5px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button#generateButton {
+      width: 100%;
+      padding: 10px;
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button#generateButton:hover {
+      background-color: #45a049;
+    }
+    button#downloadButton {
+      display: none;
+      width: 100%;
+      padding: 10px;
+      background-color: #2196f3;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button#downloadButton.visible {
+      display: block;
+    }
+    button#downloadButton:hover {
+      background-color: #1976d2;
+    }
+    .error {
+      color: #f44336;
+      margin-top: 10px;
+      display: none;
+    }
+    .error.visible {
+      display: block;
+    }
